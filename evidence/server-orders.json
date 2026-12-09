@@ -1,0 +1,57 @@
+[
+  {
+    "outTradeNo": "SFMXELJMN81CA0B3DB",
+    "plan": "pro",
+    "amount": "29.00",
+    "subject": "StudyFlow Pro · 永久买断",
+    "source": "app",
+    "status": "paid",
+    "createdAt": "2026-12-08T11:09:01.412Z",
+    "paidAt": "2026-12-08T11:09:17.688Z",
+    "mockToken": "dee480dc6b1aea68ccad6a4ce2c5b314"
+  },
+  {
+    "outTradeNo": "SFMXELN7JW22F7AAFE",
+    "plan": "pro",
+    "amount": "29.00",
+    "subject": "StudyFlow Pro · 永久买断",
+    "source": "app",
+    "status": "paid",
+    "createdAt": "2026-12-08T11:11:48.476Z",
+    "paidAt": "2026-12-08T11:11:52.502Z",
+    "mockToken": "36298d317cedc7fb2cc2da420378c948"
+  },
+  {
+    "outTradeNo": "SFMXELNTJT8E24F82B",
+    "plan": "month",
+    "amount": "9.00",
+    "subject": "StudyFlow Pro · 30 天",
+    "source": "web",
+    "status": "paid",
+    "createdAt": "2026-12-08T11:12:16.985Z",
+    "paidAt": "2026-12-08T11:12:24.340Z",
+    "mockToken": "ea884c2510895287d7ab9c1ac35ab24f"
+  },
+  {
+    "outTradeNo": "SFMXELO8SCDC3F00FE",
+    "plan": "pro",
+    "amount": "29.00",
+    "subject": "StudyFlow Pro · 永久买断",
+    "source": "app",
+    "status": "created",
+    "createdAt": "2026-12-08T11:12:36.732Z",
+    "paidAt": null,
+    "mockToken": "57a41e64eb26b6f808ec035049dc2e63"
+  },
+  {
+    "outTradeNo": "SFMXFMGZJJ79259E8C",
+    "plan": "pro",
+    "amount": "29.00",
+    "subject": "StudyFlow Pro · 永久买断",
+    "source": "evidence",
+    "status": "paid",
+    "createdAt": "2026-12-09T04:22:43.952Z",
+    "paidAt": "2026-12-09T04:22:43.997Z",
+    "mockToken": "3526f54aaafea23e9866385b86d487bf"
+  }
+]

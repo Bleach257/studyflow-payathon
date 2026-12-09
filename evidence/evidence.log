@@ -1,0 +1,43 @@
+# StudyFlow 支付接入证据
+生成时间：2026-12-09T04:22:37.108Z
+运行环境：Node.js 24.14.0，darwin/arm64
+说明：本项目当前使用模拟收银台，不产生真实扣款；以下第一部分是完整可复现的支付闭环，
+第二部用临时 RSA2 密钥对验证了切换到真实支付宝模式时的下单参数与签名逻辑。
+
+## 一、模拟收银台全链路（PROVIDER=mock，不产生真实扣款）
+[2026-12-09T04:22:37.112Z] 服务启动：http://127.0.0.1:54567（PROVIDER=mock）
+[2026-12-09T04:22:37.123Z] GET /api/health → HTTP 200，provider=mock
+[2026-12-09T04:22:37.127Z] POST /api/orders → HTTP 200
+  订单号 SFMXFMGU9Y4D00C023｜套餐 pro｜金额 ¥29.00｜状态 created
+  收银台 http://127.0.0.1:54567/cashier?out=SFMXFMGU9Y4D00C023
+[2026-12-09T04:22:37.128Z] GET /api/orders/SFMXFMGU9Y4D00C023 → HTTP 200，status=created
+[2026-12-09T04:22:37.129Z] GET /cashier → HTTP 200，收银台页面含「确认支付」是，金额 ¥29.00
+[2026-12-09T04:22:37.130Z] 伪造 token 的通知 → HTTP 403（预期 403，被拒绝）
+[2026-12-09T04:22:37.130Z] 金额被篡改（0.01）的通知 → HTTP 400（预期 400，被拒绝）
+[2026-12-09T04:22:37.131Z] 支付成功通知（模拟收银台点击）→ HTTP 302（302 跳回结果页）
+[2026-12-09T04:22:37.132Z] 再次查询订单 → HTTP 200，status=paid，paidAt=2026-12-09T04:22:37.131Z
+[2026-12-09T04:22:37.133Z] 重复通知（幂等测试）→ HTTP 302，status 仍为 paid（未重复计费）
+[2026-12-09T04:22:37.133Z] 查询不存在的订单 → HTTP 404（预期 404）
+
+## 二、真实支付宝模式的下单参数与 RSA2 签名（PROVIDER=alipay，临时密钥对）
+说明：这里用临时生成的密钥对，证明「切到真实模式时，下单参数与签名链路正确」。真实收款仍需商户 app_id 与签约。
+[2026-12-09T04:22:37.160Z] 服务启动：http://127.0.0.1:54570（PROVIDER=alipay，对外地址 https://pay.example.com，notify_url=https://pay.example.com/api/alipay/notify）
+[2026-12-09T04:22:37.163Z] POST /api/orders → HTTP 200，订单 SFMXFMGUAZB14F7A03，金额 ¥9.00
+[2026-12-09T04:22:37.166Z] GET /cashier?out=… → HTTP 302（302 到支付宝网关）
+  网关 https://openapi.alipay.com/gateway.do
+  method=alipay.trade.page.pay｜app_id=2021000000000000｜sign_type=RSA2
+  timestamp=2026-12-09 12:22:37（GMT+8）｜charset=utf-8｜version=1.0
+  notify_url=https://pay.example.com/api/alipay/notify
+  return_url=https://pay.example.com/api/alipay/return
+  biz_content={"out_trade_no":"SFMXFMGUAZB14F7A03","total_amount":"9.00","subject":"StudyFlow Pro · 30 天","product_code":"FAST_INSTANT_TRADE_PAY","timeout_express":"30m"}
+  sign=nJXvDsIcxhb1TxlglxK620Asbx8JByJJ0q4PXVej…
+  本地验签：RSA2 通过；订单号一致 是；product_code FAST_INSTANT_TRADE_PAY；notify_url 正确；timestamp 格式 正确
+[2026-12-09T04:22:37.167Z] 构造一条带有效 RSA2 签名的异步通知（模拟支付宝服务端）
+  验签结果：正确签名 通过；篡改金额后 拒绝（正确）
+[2026-12-09T04:22:37.169Z] POST /api/alipay/notify → HTTP 200，响应体「success」（支付宝要求纯 success）
+[2026-12-09T04:22:37.169Z] 查询订单 → status=paid，paidAt=2026-12-09T04:22:37.168Z
+
+## 三、结论
+- 模拟环境已完整跑通：下单 → 收银台 → 支付通知 → 查询 → 解锁，订单 SFMXFMGU9Y4D00C023 状态 paid。
+- 真实模式参数与签名已验证：alipay.trade.page.pay，RSA2 验签通过，异步通知被接受并回 success，篡改金额被拒绝。
+- 未提供的内容：真实商户 app_id、产品签约、公网域名与真实扣款记录——这些需要你本人账号操作，不能伪造。

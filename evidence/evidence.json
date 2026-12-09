@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-12-09T04:22:37.107Z",
+  "mock": {
+    "order": "SFMXFMGU9Y4D00C023",
+    "amount": "29.00",
+    "plan": "pro",
+    "paidAt": "2026-12-09T04:22:37.131Z",
+    "status": "paid"
+  },
+  "alipay": {
+    "gateway": "https://openapi.alipay.com/gateway.do",
+    "method": "alipay.trade.page.pay",
+    "appIdParam": "2021000000000000",
+    "signType": "RSA2",
+    "timestamp": "2026-12-09 12:22:37",
+    "notifyURL": "https://pay.example.com/api/alipay/notify",
+    "returnURL": "https://pay.example.com/api/alipay/return",
+    "bizContent": {
+      "out_trade_no": "SFMXFMGUAZB14F7A03",
+      "total_amount": "9.00",
+      "subject": "StudyFlow Pro · 30 天",
+      "product_code": "FAST_INSTANT_TRADE_PAY",
+      "timeout_express": "30m"
+    },
+    "signatureVerified": true,
+    "notifyAccepted": true,
+    "notifyTamperedRejected": true,
+    "orderStatusAfterNotify": "paid"
+  }
+}
