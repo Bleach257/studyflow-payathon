@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyFlow · 学习与专注助手</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+         background: #f6f7f2; color: #17251f; line-height: 1.6; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 48px 24px 80px; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; }
+  .brand img { width: 46px; height: 46px; border-radius: 12px; }
+  h1 { font-size: 38px; line-height: 1.2; margin: 0 0 14px; letter-spacing: -0.5px; }
+  h2 { font-size: 22px; margin: 40px 0 14px; }
+  .lead { color: #55605a; font-size: 17px; margin-bottom: 28px; }
+  .btn { display: inline-block; padding: 14px 24px; border-radius: 11px; background: #17543f;
+         color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; }
+  .btn.ghost { background: #fff; color: #17543f; border: 1px solid rgba(23,84,63,.35); }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .card { background: #fff; border: 1px solid rgba(23,37,31,.1); border-radius: 16px; padding: 20px; }
+  .muted { color: #6b756f; font-size: 14px; }
+  .tag { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #e6efe8;
+         color: #17543f; font-size: 12px; font-weight: 600; }
+  .price { font-size: 30px; font-weight: 700; margin: 6px 0; }
+  .shots img { width: 100%; border-radius: 12px; border: 1px solid rgba(23,37,31,.12); margin-bottom: 14px; }
+  .warn { background: #fff6e5; border: 1px solid #f0d9a8; color: #7a5a12; padding: 12px 14px;
+          border-radius: 10px; font-size: 13px; }
+  ol { padding-left: 22px; }
+  code { background: #eef1ea; padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+  footer { margin-top: 48px; color: #7b857f; font-size: 13px; border-top: 1px solid rgba(23,37,31,.1); padding-top: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><img src="icon.png" alt="StudyFlow"><div><strong>StudyFlow</strong>
+    <div class="muted" style="font-size:12px">学习与专注助手 · macOS</div></div></div>
+
+  <h1>把「今天学什么」交给 StudyFlow</h1>
+  <p class="lead">本地优先的 AI 学习助手：截图导入任务、自动排程与间隔复习、专注计时（倒计时/正计时）、
+  宠物陪伴、日/周/月学习统计。数据全部留在你自己的 Mac 上。</p>
+
+  <div class="row" style="margin-bottom:20px">
+    <a class="btn" href="https://github.com/Bleach257/studyflow-payathon/releases/download/v1.5/StudyFlow-Mac.zip">下载 macOS 版（Apple 芯片）</a>
+    <a class="btn ghost" href="#howto">如何体验</a>
+  </div>
+  <div class="muted">要求 macOS 15 或更新版本、Apple 芯片。应用采用本地签名，若提示无法验证开发者，
+    可在「系统设置 → 隐私与安全性」选择「仍要打开」。</div>
+
+  <h2>核心功能</h2>
+  <div class="grid">
+    <div class="card"><strong>每日计划</strong><div class="muted">截图导入任务，本机 OCR 识别中英文，
+      自动安排未来 14 天，按截止日期动态重排。</div></div>
+    <div class="card"><strong>间隔复习</strong><div class="muted">完成学习后按第 1/3/7/14 天安排每次
+      15 分钟复习。</div></div>
+    <div class="card"><strong>专注模式</strong><div class="muted">倒计时与正计时两种，进行中同时显示已用时间，
+      可联动系统勿扰。</div></div>
+    <div class="card"><strong>宠物陪伴</strong><div class="muted">四只宠物任选，专注与完成任务喂饱它，
+      长时间不学习会挨饿。</div></div>
+    <div class="card"><strong>学习统计</strong><div class="muted">日/周/月三档学习时长折线图，
+      完成任务与专注计时分开统计。</div></div>
+    <div class="card"><strong>AI 问答</strong><div class="muted">OpenAI 兼容接口，可带任务概况提问；
+      API Key 存 macOS 钥匙串。</div></div>
+  </div>
+
+  <h2>Pro 会员与支付</h2>
+  <div class="grid">
+    <div class="card"><div class="muted">一次买断</div><div class="price">¥29.00</div>
+      <div class="muted">AI 问答不限次数，永久可用</div></div>
+    <div class="card"><div class="muted">30 天</div><div class="price">¥9.00</div>
+      <div class="muted">AI 问答不限次数，30 天有效</div></div>
+  </div>
+  <p class="muted">免费版每天 3 次 AI 问答。桌面端购买流程：App 内点「用支付宝购买」→ 由收款服务创建订单
+    并唤起浏览器进入支付宝电脑网站支付收银台 → 支付结果以服务端异步通知为准 → App 轮询确认后解锁。
+    支付链路含 RSA2 验签、金额核对、订单幂等。</p>
+  <div class="warn">说明：本作品当前提供的是<b>本地模拟收银台</b>（PROVIDER=mock），可完整复现
+    「下单 → 支付 → 回调 → 解锁」，但<b>不产生真实扣款</b>；切换到真实支付宝收银台需要开放平台
+    app_id、RSA2 密钥、公网 HTTPS 域名与产品签约。</div>
+
+  <h2>界面截图</h2>
+  <div class="shots">
+    <img src="screenshots/pro-free.png" alt="Pro 会员页">
+    <img src="screenshots/pro-pending.png" alt="等待支付">
+    <img src="screenshots/pro-unlocked.png" alt="支付后解锁">
+    <img src="screenshots/cashier-mock.png" alt="模拟收银台">
+    <img src="screenshots/landing.png" alt="收款服务落地页">
+  </div>
+
+  <h2 id="howto">如何体验</h2>
+  <ol>
+    <li>下载并解压，双击 <code>StudyFlow.app</code>。</li>
+    <li>解压附件中的 <code>pay-server</code>，在终端执行
+      <code>cp .env.example .env &amp;&amp; ./start.sh</code>（需要 Node.js 18+）。</li>
+    <li>App 内进入「Pro 会员」→「用支付宝购买」→ 浏览器打开模拟收银台 → 点「确认支付」→ 回到 App 自动解锁。</li>
+  </ol>
+
+  <footer>
+    StudyFlow 1.5 · macOS 15+ / Apple 芯片 · 数据保存在本机 Application Support/StudyFlow<br>
+    源码与收款服务见附件压缩包 · PAYATHON 2026 Vibe Pay 赛道作品
+  </footer>
+</div>
+</body>
+</html>
